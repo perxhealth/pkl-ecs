@@ -15,14 +15,14 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Resolve versions
-        uses: perxhealth/tool-versions-action@v1
+        uses: perxhealth/tool-versions-action@280c2ba49a48765fa99b99358361a80b120d294b # v1
         id: versions
 
       - name: Node setup
-        uses: perxhealth/setup-pnpm-action@v3
+        uses: perxhealth/setup-pnpm-action@8df8ec41e231ad9c627177a8072dbf1f7ae793a2 # v3
         with:
           node-version: ${{ steps.versions.outputs.nodejs_version }}
           pnpm-version: ${{ steps.versions.outputs.pnpm_version }}
@@ -30,7 +30,7 @@ jobs:
           install-deps: true
 
       - name: Setup pkl
-        uses: pkl-community/setup-pkl@v0
+        uses: pkl-community/setup-pkl@0bffd1602015ccf46333e880f81087e73fd1a361 # v0
         with:
           pkl-version: ${{ steps.versions.outputs.pkl_version }}
 
